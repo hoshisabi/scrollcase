@@ -212,6 +212,7 @@ player_slug: <registry slug — required>
 class: <Race Class Level>
 dnd_beyond: <https://www.dndbeyond.com/characters/<ID> — omit if unknown>
 image: </rpg/<campaign>/public/images/portraits/<slug>.webp — the LOCAL WebP copy made per the portrait rule, never a DDB/Forge URL; omit only if no portrait exists>
+last_seen: "YYYY-MM-DD"
 ---
 
 ## Appearances
@@ -221,14 +222,18 @@ image: </rpg/<campaign>/public/images/portraits/<slug>.webp — the LOCAL WebP c
 _Note: drop-in roster; this page grows when the character appears in recaps._
 ```
 
-**Returning character** (page exists): append to its `## Appearances` list only:
+**Returning character** (page exists): append to its `## Appearances` list:
 ```
 - **YYYY-MM-DD** — [Session N (Month D, YYYY)](../sessions/YYYY-MM-DD) (*<session_title>*)
 ```
 
+and set `last_seen:` in its front matter to this session's date (add the field if missing; leave it alone if it already holds a later date).
+
+`last_seen` is always a **quoted** `"YYYY-MM-DD"` string. The campaign index sorts on it to show recently seen characters, and Jekyll's sort fails when some pages hold a quoted string and others an unquoted YAML date.
+
 If a returning character page is missing `player_slug:`, add it (same resolution rules as above). Do not change an existing `player_slug:` without asking when it disagrees with the registry.
 
-Do not touch any other content in an existing character page. Do not update pages for characters who did **not** appear in this session.
+Do not touch any other content in an existing character page beyond the Appearances line, `last_seen:`, and a missing `player_slug:`. Do not update pages for characters who did **not** appear in this session.
 
 ## Step 8 — Hand off
 

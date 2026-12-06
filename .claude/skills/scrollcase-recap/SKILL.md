@@ -239,16 +239,17 @@ Do not touch any other content in an existing character page beyond the Appearan
 
 List the files written.
 
-**Offer to run art generation.** Use AskUserQuestion:
+**Art generation runs in a fresh conversation.** It only needs the session page file, and this conversation is already full of transcript, so don't run it here. How depends on the host:
 
-- question: "Generate the achievement images now?"
-- header: "Artgen"
-- options:
-  - "Yes, run artgen here" (Recommended) — invoke the `scrollcase-artgen` skill with the Skill tool, args `<campaign> <date>`. It runs in this conversation because the session page and its prompts are already in context.
-  - "Yes, in a new thread" — **T3 Code only** (omit this option elsewhere): load `mcp__t3-code__t3_thread_launch` with ToolSearch, call it with no `projectId`, model or modes, `title` like "LoG 2026-12-05 artgen", and `message` exactly `/scrollcase-artgen <campaign> <date>`. Reply with the thread's `link`.
-  - "Not now" — mention `/scrollcase-artgen <campaign> <date>` for later
+- **T3 Code** (the `mcp__t3-code__*` tools are available): use AskUserQuestion:
+  - question: "Start art generation in a new thread?"
+  - header: "Artgen"
+  - options:
+    - "Yes, launch it" (Recommended) — load `mcp__t3-code__t3_thread_launch` with ToolSearch, call it with no `projectId`, model or modes (so it inherits this thread's), `title` like "LoG 2026-12-05 artgen", and `message` exactly `/scrollcase-artgen <campaign> <date>`. Reply with the thread's `link`.
+    - "Not now" — mention `/scrollcase-artgen <campaign> <date>` for later
+- **Anywhere else** (CLI, desktop app): no launching. Tell the user to run `/scrollcase-artgen <campaign> <date>` in a fresh conversation.
 
-Then, whatever was picked, close with the remaining steps:
+Then close with the remaining steps:
 
 - DM debrief: `/scrollcase-debrief <campaign> <date>`, unless it's already running or written (`<dm-dir>/sessions/YYYY-MM-DD-debrief.md` exists, or prep launched it)
 - When recap and art are done, commit and push. Include both `rpg/<campaign>/` and `_data/`.

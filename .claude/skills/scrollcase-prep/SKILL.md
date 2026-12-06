@@ -303,10 +303,26 @@ Follow the campaign's reward conventions (e.g. for Adventurers League, items are
 
 ## Step 12 — Hand off
 
-List the files written by the script (it prints them) and confirm any files were moved. Then:
+List the files written by the script (it prints them) and confirm any files were moved.
 
-"Prep complete. Each of these runs in a fresh conversation and reads the context file itself — nothing to copy-paste:
-- Player recap → `/scrollcase-recap <campaign> <date>`
-- DM debrief → `/scrollcase-debrief <campaign> <date>`"
+The next steps are `/scrollcase-recap <campaign> <date>` and `/scrollcase-debrief <campaign> <date>` (fill in the real campaign slug and `YYYY-MM-DD`). Each reads the context file itself, so nothing needs copying between conversations. They don't depend on each other and can run at the same time.
 
-(Fill in the actual campaign slug and `YYYY-MM-DD` so the user can run them verbatim.)
+**Offer to launch them.** How depends on the host:
+
+- **T3 Code** (the `mcp__t3-code__*` tools are available; load `mcp__t3-code__t3_thread_launch` with ToolSearch first): use AskUserQuestion, **multiSelect: true**:
+  - question: "Launch the next steps in new threads?"
+  - header: "Next steps"
+  - options:
+    - "Player recap" — new thread running `/scrollcase-recap <campaign> <date>`
+    - "DM debrief" — new thread running `/scrollcase-debrief <campaign> <date>`
+
+  For each one picked, call `t3_thread_launch` with no `projectId`, model or modes (so it inherits this thread's), `title` like "LoG 2026-12-05 recap", and `message` set to exactly the slash command, e.g. `/scrollcase-recap log 2026-12-05`. Then reply with each new thread's `link`. If nothing is picked (or the user types "not now"), list the two commands so they can be run later.
+
+- **Anywhere else** (CLI, desktop app): use AskUserQuestion:
+  - question: "Start the player recap now, in this conversation?"
+  - header: "Next step"
+  - options:
+    - "Yes, run the recap here" (Recommended) — invoke the `scrollcase-recap` skill with the Skill tool, args `<campaign> <date>`
+    - "Not now" — list both commands so they can be run in fresh conversations
+
+  The debrief isn't offered inline here: running both in one conversation crowds the context with two full transcript reads. List its command instead.

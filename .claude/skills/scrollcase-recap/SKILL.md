@@ -237,9 +237,18 @@ Do not touch any other content in an existing character page beyond the Appearan
 
 ## Step 8 — Hand off
 
-List the files written. Then:
+List the files written.
 
-"Done. Next steps:
-1. Generate achievement images — run `/scrollcase-artgen` (or see the commands in the context file)
-2. DM debrief — run `/scrollcase-debrief` (or open `<dm-dir>/sessions/YYYY-MM-DD-dm-prompt.md` and paste into a fresh Claude conversation)
-3. When both are done, commit and push — include both `rpg/<campaign>/` and `_data/`"
+**Offer to run art generation.** Use AskUserQuestion:
+
+- question: "Generate the achievement images now?"
+- header: "Artgen"
+- options:
+  - "Yes, run artgen here" (Recommended) — invoke the `scrollcase-artgen` skill with the Skill tool, args `<campaign> <date>`. It runs in this conversation because the session page and its prompts are already in context.
+  - "Yes, in a new thread" — **T3 Code only** (omit this option elsewhere): load `mcp__t3-code__t3_thread_launch` with ToolSearch, call it with no `projectId`, model or modes, `title` like "LoG 2026-12-05 artgen", and `message` exactly `/scrollcase-artgen <campaign> <date>`. Reply with the thread's `link`.
+  - "Not now" — mention `/scrollcase-artgen <campaign> <date>` for later
+
+Then, whatever was picked, close with the remaining steps:
+
+- DM debrief: `/scrollcase-debrief <campaign> <date>`, unless it's already running or written (`<dm-dir>/sessions/YYYY-MM-DD-debrief.md` exists, or prep launched it)
+- When recap and art are done, commit and push. Include both `rpg/<campaign>/` and `_data/`.

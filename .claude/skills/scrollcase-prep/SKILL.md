@@ -318,11 +318,8 @@ The next steps are `/scrollcase-recap <campaign> <date>` and `/scrollcase-debrie
 
   For each one picked, call `t3_thread_launch` with no `projectId`, model or modes (so it inherits this thread's), `title` like "LoG 2026-12-05 recap", and `message` set to exactly the slash command, e.g. `/scrollcase-recap log 2026-12-05`. Then reply with each new thread's `link`. If nothing is picked (or the user types "not now"), list the two commands so they can be run later.
 
-- **Anywhere else** (CLI, desktop app): use AskUserQuestion:
-  - question: "Start the player recap now, in this conversation?"
-  - header: "Next step"
-  - options:
-    - "Yes, run the recap here" (Recommended) — invoke the `scrollcase-recap` skill with the Skill tool, args `<campaign> <date>`
-    - "Not now" — list both commands so they can be run in fresh conversations
+- **Anywhere else** (CLI, desktop app): there's no way to open a new interactive conversation (subagents can't stop for the user's review), so don't offer to launch anything. Tell the user to run each command in a fresh conversation:
 
-  The debrief isn't offered inline here: running both in one conversation crowds the context with two full transcript reads. List its command instead.
+  "Prep complete. Run each of these in a fresh conversation:
+  - Player recap → `/scrollcase-recap <campaign> <date>`
+  - DM debrief → `/scrollcase-debrief <campaign> <date>`"

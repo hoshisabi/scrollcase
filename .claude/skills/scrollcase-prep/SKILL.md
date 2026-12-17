@@ -125,17 +125,16 @@ $race    = $c.race.fullName
 $classes = ($c.classes | ForEach-Object { "$($_.definition.name) Lv$($_.level) [$($_.subclassDefinition.name)]" }) -join " / "
 ```
 
-**Cobalt token:** stored in `C:\Users\decha\dev\ddb-proxy\.env`. For public characters an empty string works (`$cobalt = ""`). To load it cleanly from the file in PowerShell:
+**Cobalt token — always send it.** It is `COBALT_COOKIE` in `C:\Users\decha\dev\ddb-proxy\.env`. Send it on every proxy call, public sheet or not: many players' sheets are private, and the proxy answers "Character must be set to public in order to be accessible" without the cookie but returns the sheet with it. Never report a sheet as unreachable until the cookie has been tried. Load it in PowerShell:
 ```powershell
-$cobalt = (Get-Content "C:\Users\decha\dev\ddb-proxy\.env" |
-           Where-Object { $_ -match '^[^#].*=' } |
-           Select-Object -First 1) -replace '^[^=]+=', '' -replace '"', ''
+$cobalt = ((Get-Content "C:\Users\decha\dev\ddb-proxy\.env" |
+            Where-Object { $_ -match '^COBALT_COOKIE=' }) -replace '^COBALT_COOKIE=', '').Trim('"')
 ```
 Or with Python's dotenv if you need it in a script context:
 ```python
 from dotenv import load_dotenv
 load_dotenv(r"C:\Users\decha\dev\ddb-proxy\.env")
-cobalt = os.getenv("COBALT_TOKEN", "")
+cobalt = os.getenv("COBALT_COOKIE", "")
 ```
 
 ## Step 5 — Load the player registry

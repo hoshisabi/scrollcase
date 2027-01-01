@@ -233,9 +233,13 @@ def query_warhorn(session_date, token: str, slug_override: str = None) -> Option
 # -- Stage 3: Adventure catalog lookup ----------------------------------------
 
 def leading_code(scenario_name: str) -> Optional[str]:
-    """Adventure code at the start of a scenario name, e.g. 'FR-DC-LOOSE-001 Spells…' → 'FR-DC-LOOSE-001'."""
+    """Adventure code at the start of a scenario name, e.g. 'FR-DC-LOOSE-001 Spells…' → 'FR-DC-LOOSE-001'.
+
+    A code without digits ('DDHC-HBD', 'SJ-DC') counts only when written in capitals,
+    so hyphenated title words ('Half-Orc') are not taken for codes.
+    """
     m = re.match(r"([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)(?=\s|$)", scenario_name.strip().upper())
-    if m and re.search(r"\d", m.group(1)):
+    if m and (re.search(r"\d", m.group(1)) or scenario_name.strip().startswith(m.group(1))):
         return m.group(1)
     return None
 

@@ -141,6 +141,8 @@ cobalt = os.getenv("COBALT_COOKIE", "")
 
 Read `<dm-dir>/player-registry.yaml`. Build a lookup: discord alias → registry entry (slug, display_name). If the file doesn't exist yet, treat it as empty.
 
+The registry holds **one entry per player** (one per `slug`). `display_name` is the name used on the site; every other handle or spelling goes in that entry's `discord_aliases`. If two entries share a `slug`, stop and ask the user which `display_name` to keep before going on.
+
 ## Step 5b — Resolve known characters from repo history
 
 Drop-in campaigns (`pandodnd`, `log`) have no pre-registered PC files, but most characters have appeared before and their DDB links already live in the repo. **Before asking the user for anything, look them up:**
@@ -163,7 +165,7 @@ Then, for every `ddb_id` you resolved (plus any the user supplied), **verify via
 
 For each speaker, combine what you know:
 - Repo history (drop-in campaigns) → DDB link + canonical character spelling from prior sessions and `<campaign-dir>/public/characters/*.md` (see Step 5b); resolve this **before** marking anyone unknown
-- Registry match on discord alias → known player name and slug
+- Registry match on discord alias → use that entry's `display_name` as the player name, and its slug. Never use the Discord handle as the name of a registered player (`MarkD` → **Mark**)
 - Character files at `<dm-dir>/characters/pcs/` — read matching files for class, race, and full character name
 - Summary/intro lines → character name hint
 - Foundry JSON → character name, class, race (match by name similarity or intro mention); **DDB proxy data overrides Foundry when both are available** — see Step 4
@@ -227,6 +229,7 @@ Write `<dm-dir>/sessions/YYYY-MM-DD-roster-input.yaml`:
 
 Rules:
 - `discord_name` must exactly match the speaker string from the transcript
+- `player_name` for known registry players: the registry `display_name`, exactly as written
 - `slug` for known registry players: use the existing slug
 - `slug` for new players: derive from first word of `player_name` (lowercased); ask if a collision is likely
 - DM entry: `is_dm: true`, no `character_name`, `character_class`, `slug`, or `ddb_id`

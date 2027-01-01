@@ -99,7 +99,7 @@ also_known_as:
 # Lore only:
 category: <category>
 # Character only:
-player: <Player Name>
+player: <registry display_name from dm/player-registry.yaml>
 player_slug: <registry slug from dm/player-registry.yaml — required; ask if ambiguous>
 class: <Race Class Level>
 dnd_beyond: <URL — omit if unknown>
@@ -111,7 +111,7 @@ image_prompt: "<prompt — see Step 4>"
 ---
 ```
 
-When creating a **character** page, resolve `player_slug` from `<dm-dir>/player-registry.yaml` (exact `display_name` or `slug` match). If nothing matches cleanly, or an existing `player_slug` on the page disagrees with the registry, ask the user — do not guess. Also ensure `public/players/<player_slug>.md` exists (create a stub with `layout: player` if missing); the player layout auto-lists characters by `player_slug`.
+When creating a **character** page, resolve `player_slug` from `<dm-dir>/player-registry.yaml` (exact `display_name`, `slug` or `discord_aliases` match), and use that entry's `display_name` for `player:`. If nothing matches cleanly, or an existing `player_slug` on the page disagrees with the registry, ask the user — do not guess. Also ensure `public/players/<player_slug>.md` exists (create a stub with `layout: player` if missing); the player layout auto-lists characters by `player_slug`.
 ### Body
 
 Write in the established voice of the campaign's existing pages — not summary bullet points, not a stat block. Prose paragraphs. For NPCs: who they are, how they relate to the party, what the reader should know. For items: where it was found, what it does, any story weight. For locations: what it is, what it looks like, what happened here. For lore: what this tradition/concept/fact means in the world.

@@ -55,7 +55,7 @@ session_title: "<adventure title from context file>"
 adventure: <adventure code from context file>
 description: "<one evocative paragraph teaser — not a summary, a hook>"
 players:
-  - player: <player name>
+  - player: <registry display_name — see Step 7>
     character: <character name>
     class: <Race Class Level — use Foundry data if available, else transcript>
 image_prompt:
@@ -175,11 +175,11 @@ Character pages are **per character**, not per player. A player who has appeared
 Read `<dm-dir>/player-registry.yaml`. For each roster player, resolve a slug:
 
 1. **Exact match** on a registry `display_name` (case-insensitive) → use that entry's `slug`.
-2. **Exact match** on a registry `slug` → use it.
+2. **Exact match** on a registry `slug` or one of an entry's `discord_aliases` → use that entry's `slug`.
 3. **Existing character page** for this character already has `player_slug:` → reuse it, but if the registry resolves to a *different* slug, **ask the user** before changing anything (drift).
 4. **Ambiguous or no match** — e.g. nickname vs registry name, two plausible entries, or a new player — **ask the user**. Offer the closest registry candidates when you have them. Do not guess when two players could share a similar name.
 
-Use the roster's player name for `player:` (what appears on the page). Do not silently rewrite `player:` to a different registry `display_name` unless the user confirms a normalization (e.g. `OP` → `OnlyPetrichor`).
+Use the resolved entry's registry `display_name` wherever a player is named: `player:` on the session page and on character pages, and the name in parentheses in Player Highlights. This holds even when the roster, the transcript or an existing character page has another spelling (`MarkD` → `Mark`). If an existing character page's `player:` differs from the `display_name`, tell the user and offer to correct it. If two registry entries share a `slug`, ask the user which `display_name` to keep.
 
 After resolving, ensure `public/players/<player_slug>.md` exists. If missing, create it:
 
@@ -188,7 +188,7 @@ After resolving, ensure `public/players/<player_slug>.md` exists. If missing, cr
 campaign_url: /rpg/<campaign>/public/
 campaign_name: <campaign name>
 layout: player
-title: <Player Name — same as player: on character pages>
+title: <registry display_name — same as player: on character pages>
 player_slug: <registry slug>
 ---
 ```
@@ -207,7 +207,7 @@ campaign_url: /rpg/<campaign>/public/
 campaign_name: <campaign name>
 layout: character
 title: <Character Name>
-player: <Player Name>
+player: <registry display_name>
 player_slug: <registry slug — required>
 class: <Race Class Level>
 dnd_beyond: <https://www.dndbeyond.com/characters/<ID> — omit if unknown>

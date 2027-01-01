@@ -59,6 +59,10 @@ class LeadingCodeTests(unittest.TestCase):
         self.assertEqual(leading_code("PS-DC-PUB-15"), "PS-DC-PUB-15")
         self.assertEqual(leading_code("DDAL07-01 A City on the Edge"), "DDAL07-01")
 
+    def test_codes_without_digits(self):
+        self.assertEqual(leading_code("DDHC-HBD Hold Back the Dead"), "DDHC-HBD")
+        self.assertEqual(leading_code("SJ-DC Happy New Year!"), "SJ-DC")
+
     def test_no_code(self):
         self.assertIsNone(leading_code("Spells on the Loose"))
         self.assertIsNone(leading_code("This Spells Trouble FR-DC-LOOSE-003"))
@@ -83,6 +87,8 @@ class CatalogTests(unittest.TestCase):
                        "full_title": "SJ-DC Happy New Year!"},
             "200002": {"code": "SJ-DC-KEEP", "title": "The Keep",
                        "full_title": "SJ-DC-KEEP The Keep"},
+            "300001": {"code": "DDHC-HBTD", "title": "Hold Back the Dead",
+                       "full_title": "Hold Back the Dead"},
         }
         for name, data in entries.items():
             (self.dir / f"{name}.json").write_text(json.dumps({"is_adventure": True, **data}))
@@ -105,6 +111,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(adv["code"], "FR-DC-LOOSE-001")
         self.assertEqual(adv["full_title"], "FR-DC-LOOSE-001 Spells on the Loose")
         self.assertEqual(adv["level_range"], "1-4")
+
+    def test_scenario_code_without_digits_overrides_catalog(self):
+        name = "DDHC-HBD Hold Back the Dead"
+        adv = reconcile_adventure_code(lookup_catalog(self.dir, name), name)
+        self.assertEqual(adv["code"], "DDHC-HBD")
+        self.assertEqual(adv["full_title"], "DDHC-HBD Hold Back the Dead")
 
     def test_matching_code_left_alone(self):
         adv = lookup_catalog(self.dir, "PS-DC-PUB-15 Spider Hunt")
